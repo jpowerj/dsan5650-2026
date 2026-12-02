@@ -1,0 +1,34 @@
+---
+title: "DSAN 5650: Causal Inference for Computational Social Science"
+subtitle: "Wednesdays 6:30-9pm, Online (Zoom) Sessions"
+author: "Jeff Jacobs ([`jj1088@georgetown.edu`](mailto:jj1088@georgetown.edu))"
+institute: "Georgetown University, Summer 2026"
+listing:
+  sort-ui: false
+  filter-ui: false
+  type: table
+  include:
+    categories: "{Class Sessions}"
+  fields: [title,date]
+  sort: "lecnum asc"
+  table-hover: true
+#  date-format: full
+  date-format: "MMMM D"
+---
+
+Welcome to the homepage for ***DSAN 5650: Causal Inference for Computational Social Science*** at Georgetown University, for the Summer 2026 session!
+
+The course meets on **Wednesdays from 6:30pm to 9:00pm** online, via the **Zoom Link** provided in the sidebar.
+
+Check out the [**syllabus**](syllabus.qmd) (or any other link in the sidebar) for more info! Or, use the following links to view notes for individual weeks:
+
+::: {#listing}
+:::
+
+**Course Description:**
+
+This course provides students with the opportunity to take the analytical skills, machine learning algorithms, and statistical methods learned throughout their first year in the program and explore how they can be employed towards carrying out rigorous, original research in the behavioral and social sciences. With a particular emphasis on tackling the additional challenges which arise when moving from associational to causal inference, particularly when only observational (as opposed to experimental) data is available, students will become proficient in cutting-edge causal Machine Learning techniques such as propensity score matching, synthetic controls, causal program evaluation, inverse social welfare function estimation from panel data, and Double-Debiased Machine Learning.
+
+In-class examples will cover continuous, discrete-choice, and textual data from a wide swath of social and behavioral sciences: economics, political science, sociology, anthropology, quantitative history, and digital humanities. After gaining experience through in-class labs and homework assignments focused on reproducing key findings from recent journal articles in each of these disciplines, students will spend the final weeks of the course on a final project demonstrating their ability to develop, evaluate, and test the robustness of a causal hypothesis.
+
+*Prerequisites: DSAN 5000, DSAN 5100 (DSAN 5300 recommended but not required)*

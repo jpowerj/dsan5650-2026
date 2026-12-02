@@ -1,0 +1,158 @@
+zoom_url: "https://georgetown.zoom.us/j/98920056721?pwd=bzPp7bakbfXEdBXpoLAYsNIqcd3IO4.1"
+recording_url: "https://georgetown.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx?folderID=1b54d832-55b1-45df-ad98-b450004b55d5"
+canvas_url: "https://georgetown.instructure.com/courses/210936"
+spaces_url: "https://chat.google.com/room/AAQA4Hyj6js?cls=7"
+feedback_url: "https://forms.gle/YNMxyfvsB5V3vF189"
+w01:
+  weeknum: 1
+  title: "From a Science of Particles to a Science of People"
+  footer: "From Particles to People"
+  date-md: "May 20"
+w02:
+  weeknum: 2
+  title: "Probabilistic Graphical Models (PGMs) as Data-Generating Processes (DGPs)"
+  footer: "Probabilistic Graphical Models (PGMs)"
+  date-md: "May 27"
+w03:
+  weeknum: 3
+  title: "From PGMs to Causal Diagrams"
+  footer: "PGMs as Causal Graphs"
+  date-md: "Jun 3"
+w04:
+  weeknum: 4
+  title: "Clearing the Path from Cause to Effect"
+  footer: "The Four Elemental Confounds"
+  date-md: "Jun 10"
+w05:
+  weeknum: 5
+  title: "Multilevel Modeling, Closing Backdoor Paths"
+  footer: "MLM, Backdoor Paths"
+  date-md: "Jun 17"
+w06:
+  weeknum: 6
+  title: "Adaptive Pooling in Multilevel Models, Bayesian Workflow"
+  footer: "Adaptive Pooling, Bayesian Workflow"
+  date-md: "Jun 24"
+w07:
+  weeknum: 7
+  title: "Midterm Introduction"
+  footer: "Midterm Intro"
+  date-md: "Jul 1"
+w08:
+  weeknum: 8
+  title: "EI, Propensity Scores"
+  footer: "EI, Propensity Scores"
+  date-md: "Jul 8"
+w09:
+  weeknum: 9
+  title: "Doubly-Robust Estimation and Instrumental Variables"
+  footer: "Instrumental Variables"
+  date-md: "Jul 15"
+w10:
+  weeknum: 10
+  title: "Text-as-Data"
+  footer: "Text-as-Data"
+  date-md: "Jul 22"
+w11:
+  weeknum: 11
+  title: "From Robustness to Sensitivity Analysis"
+  footer: "From Robustness to Sensitivity Analysis"
+  date-md: "Jul 29"
+w12:
+  weeknum: 12
+  title: "Bayesian Decision Theory"
+  footer: "Bayesian Decision Theory"
+  date-md: "Aug 5"
+hw1:
+  title: "Probabilistic Graphical Models (PGMs) of Data-Generating Processes (DGPs)"
+  date-md: "Jun 5, 11:59pm EDT"
+  date-full: "Wednesday, **June 3**"
+  url: "#"
+hw2:
+  title: "Multilevel Modeling and Cutpoint Estimation with PyMC"
+  date-md: "Jun 30 (Tuesday), 11:59pm EDT"
+  date-full: "Tuesday, **June 30**"
+  url: "#"
+midterm:
+  title: "In-Class Midterm"
+  date-md: "Jul 1"
+  date-full: "Wednesday, **July 1**"
+hw3:
+  title: "Propensity Scores and Attitude-Behavior Consistency"
+  date-md: "Jul 22, 11:59pm EDT"
+  date-full: "Wednesday, **July 22**"
+  url: "#"
+hw4:
+  title: "Doubly-Robust Estimation, Causal Forests, and Sensitivity Analysis"
+  date-md: "Aug 5, 11:59pm EDT"
+  date-full: "Wednesday, **August 5**"
+  url: "#"
+final:
+  title: "Final Project"
+  date-md: "Aug 7 (Friday), 5:59pm EDT"
+  date-full: "Friday, **August 7**"
+  url: "#"
+lab01:
+  title: "Lab 1: Novelty and Resonance in the Debates of the French Revolution, 1789-1791"
+  date-md: "Jul 1"
+  date-full: "Wednesday, **July 1**"
+lab02:
+  title: "Lab 2: DW-NOMINATE, Latent Ideology, and Campaign Financing"
+  date-md: "Jul 1"
+  date-full: "Wednesday, **July 1**"
+lab03:
+  title: "Lab 3: TBD"
+  date-md: "Jul 1"
+  date-full: "Wednesday, **July 1**"
+lab04:
+  title: "Lab 4: TBD"
+  date-md: "Jul 1"
+  date-full: "Wednesday, **July 1**"
+lab05:
+  title: "Lab 5: TBD"
+  date-md: "Aug 7"
+  date-full: "Wednesday, **July 1**"
+lab06:
+  title: "Lab 6: TBD"
+  date-md: "Aug 7"
+  date-full: "Wednesday, **July 1**"
+lab07:
+  title: "Lab 7: TBD"
+  date-md: "Aug 7"
+  date-full: "Wednesday, **July 1**"
+lab08:
+  title: "Lab 8: TBD"
+  date-md: "Aug 7"
+  date-full: "Wednesday, **July 1**"
+reading01:
+  title: "Reading Adventure 1: How to Do Things with Rhetoric"
+  date-md: "Jul 1"
+  date-full: "Wednesday, **July 1**"
+reading02:
+  title: "Reading Adventure 2: Ethnic Groups in Conflict"
+  date-md: "Jul 1"
+  date-full: "Wednesday, **July 1**"
+reading03:
+  title: "Reading Adventure 3: Hitler's Willing Executioners?"
+  date-md: "Jul 1"
+  date-full: "Wednesday, **July 1**"
+reading04:
+  title: "Reading Adventure 4: TBD"
+  date-md: "Jul 1"
+  date-full: "Wednesday, **July 1**"
+reading05:
+  title: "Reading Adventure 5: TBD"
+  date-md: "Aug 7"
+  date-full: "Wednesday, **July 1**"
+reading06:
+  title: "Reading Adventure 6: TBD"
+  date-md: "Aug 7"
+  date-full: "Wednesday, **July 1**"
+reading07:
+  title: "Reading Adventure 7: TBD"
+  date-md: "Aug 7"
+  date-full: "Wednesday, **July 1**"
+reading08:
+  title: "Reading Adventure 8: TBD"
+  date-md: "Aug 7"
+  date-full: "Wednesday, **July 1**"

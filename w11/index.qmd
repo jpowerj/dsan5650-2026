@@ -1,0 +1,358 @@
+---
+title: "Week 11: Double-Checking Is Possible, Infinity-Checking Is Not (Robustness and Sensitivity Analysis)"
+subtitle: "*DSAN 5650: Causal Inference for Computational Social Science*<br><span class='subsubtitle'>Summer 2026, Georgetown University</span>"
+author: "Jeff Jacobs"
+institute: "[`jj1088@georgetown.edu`](mailto:jj1088@georgetown.edu)"
+bibliography: "../_DSAN5650.bib"
+date: 2026-07-29
+date-format: full
+lecnum: 11
+categories:
+  - "Class Sessions"
+tbl-cap-location: bottom
+crossref:
+  fig-title: "Fig"
+  title-delim: ". "
+format:
+  revealjs:
+    df-print: kable
+    footer: "DSAN 5650 Week 11: {{< var w11.footer >}}"
+    output-file: "slides.html"
+    html-math-method: mathjax
+    scrollable: true
+    link-external-icon: true
+    link-external-newwindow: true
+    echo: true
+    code-fold: true
+    theme:
+      - default
+      - "../dsan-globals/jjquarto.scss"
+      - "../dsan-globals/jjquarto-light.scss"
+    include-in-header:
+      text: |
+        <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css'>
+        <link rel='stylesheet' type='text/css' href='https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css'>
+        <style>
+        .quarto-title-block h1.title {
+          font-size: 54pt !important;
+        }
+        </style>
+    slide-number: true
+    simplemenu:
+      flat: true
+      barhtml:
+        header: "<div class='menubar'><span style='position: absolute; left: 8; padding-left: 8px;'><a href='./index.html'>&larr; Return to Notes</a></span><ul class='menu'></ul></div>"
+      scale: 0.5
+    revealjs-plugins:
+      - simplemenu
+  html:
+    df-print: kable
+    output-file: "index.html"
+    html-math-method: mathjax
+    link-external-icon: true
+    link-external-newwindow: true
+    echo: true
+    code-fold: true
+    include-in-header:
+      text: "<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css'><link rel='stylesheet' type='text/css' href='https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css'>"
+---
+
+::: {.content-visible unless-format="revealjs"}
+
+<center>
+<a class="h2" href="./slides.html" target="_blank">Open slides in new window &rarr;</a>
+</center>
+
+:::
+
+# Final Project Progress Report / Draft: Friday, 11:59pm EDT {data-name="Final Projects"}
+
+* [On Canvas](https://georgetown.instructure.com/courses/231688/assignments/1394145)
+* **Help us help you!**
+* [Rubber duck debugging](https://en.wikipedia.org/wiki/Rubber_duck_debugging)
+
+# Robustness and Sensitivity Analysis: Complementary! {data-stack-name="Sensitivity Analysis"}
+
+## Car Safety Metaphor {.smaller .crunch-title}
+
+* **Robustness**: Doing stuff to **maximize "safety" (from getting causal effect wrong)**
+
+```{=html}
+<table>
+<thead>
+</thead>
+<tbody>
+<tr>
+  <td colspan='2' style='border-bottom: none;'></td>
+  <td colspan='2' class='tdc tdvc'><span data-qmd="Seatbelts Installed?[*Covariates Adjusted?*]{.mini-row}</small>"></span></td>
+</tr>
+<tr>
+  <td style='border-bottom: none;'></td>
+  <td></td>
+  <td class='tdc'>No</td>
+  <td class='tdc'>Yes</td>
+</tr>
+<tr>
+  <td rowspan="2" class='tdc tdvc' style='border-bottom: none;'><span data-qmd="Airbag Installed?[*Propensity Score Estimated?*]{.mini-row}"></span></td>
+  <td class='tdc tdvc'>No</td>
+  <td class='tdc tdvc'>OLS</td>
+  <td class='tdc tdvc'>OLS + "Controls"</td>
+</tr>
+<tr>
+  <td class='tdc tdvc'>Yes</td>
+  <td class='tdc tdvc'>IPW</td>
+  <td class='tdc tdvc'><b>Doubly Robust!</b> 🥳</td>
+</tr>
+</tbody>
+</table>
+```
+
+* **Sensitivity Analysis**: What is the "breaking point" of my safety measures?
+* $\Pr($Not enough time for airbag to inflate$) \propto$ speed
+* $\leadsto$ Over 100mph, $\Pr($Not enough time for airbag to inflate$) > 0.95$
+* $\Pr($Wrong causal effect$) \propto$ correlation of omitted confounder with treatment, outcome
+* $\leadsto$ Over $\rho = 0.6$, $\Pr($Wrong causal effect$) > 0.95$
+
+<!-- Sensitivity Analysis 1: Sensitivity to Priors -->
+
+
+
+# Sensitivity Analysis 2: How Sensitive Are My Results to *Included Variable Bias*? {.smaller .title-10 .crunch-title data-stack-name="Included Variable Bias"}
+
+* You probably know about **omitted variable bias** from previous classes / intuition... but, **included variable bias?**
+* That's right folks... **colliders** can be agents of chaos, laying waste to our best, most meticulously-planned-out models
+
+![](images/mood_crop.jpg){fig-align="center"}
+
+## Does Aging Cause Sadness? {.text-70 .table-90 .crunch-title .crunch-ul .crunch-quarto-figure .crunch-img .crunch-quarto-layout-panel .crunch-quarto-layout-cell .crunch-figure .crunch-figcaption .inline-80}
+
+```{=html}
+<table>
+<thead>
+</thead>
+<tbody>
+<tr>
+  <td width="5%" align="right" class='tdvc' style='border-top: 1px solid #00000000;'><span data-qmd="<i class='bi bi-1-circle'></i>"></span></td>
+  <td width="95%">Each year, 20 people are born with uniformly-distributed happiness values</td>
+</tr>
+<tr>
+  <td class='tdvc' style='border-top: 1px solid #00000000;'><span data-qmd="<i class='bi bi-2-circle'></i>"></span></td>
+  <td>Each year, each person ages one year; Happiness does not change</td>
+</tr>
+<tr>
+  <td class='tdvc' style='border-top: 1px solid #00000000;'><span data-qmd="<i class='bi bi-3-circle'></i>"></span></td>
+  <td>At age 18, individuals can become married; Odds of marriage each year proportional to individual's happiness; Once married, they remain married</td>
+</tr>
+<tr>
+  <td class='tdvc' style='border-top: 1px solid #00000000;'><span data-qmd="<i class='bi bi-4-circle'></i>"></span></td>
+  <td>At age 70 individuals leave the sample (They move to Boca Raton, Florida)</td>
+</tr>
+</tbody>
+</table>
+```
+
+:::: {layout="[65,35]" layout-valign="center"}
+::: {#collider-plot}
+
+```{python}
+#| label: happiness-plot
+#| fig-align: center
+import pandas as pd
+import numpy as np
+rng = np.random.default_rng(seed=5650)
+import matplotlib.pyplot as plt
+import seaborn as sns
+cb_palette = ['#e69f00','#56b4e9','#009e73']
+sns.set_palette(cb_palette)
+from scipy.special import expit
+
+# The original R code:
+# sim_happiness <- function( seed=1977 , N_years=1000 , max_age=65 , N_births=20 , aom=18 ) {
+#     set.seed(seed)
+#     H <- M <- A <- c()
+#     for ( t in 1:N_years ) {
+#         A <- A + 1 # age existing individuals
+#         A <- c( A , rep(1,N_births) ) # newborns
+#         H <- c( H , seq(from=-2,to=2,length.out=N_births) ) # sim happiness trait - never changes
+#         M <- c( M , rep(0,N_births) ) # not yet married
+#         # for each person over 17, chance get married
+#         for ( i in 1:length(A) ) {
+#             if ( A[i] >= aom & M[i]==0 ) {
+#                 M[i] <- rbern(1,inv_logit(H[i]-4))
+#             }
+#         }
+#         # mortality
+#         deaths <- which( A > max_age )
+#         if ( length(deaths)>0 ) {
+#             A <- A[ -deaths ]
+#             H <- H[ -deaths ]
+#             M <- M[ -deaths ]
+#        }
+#     }
+#     d <- data.frame(age=A,married=M,happiness=H)
+#     return(d)
+
+# DGP: happiness -> marriage <- age
+years = 70
+num_births = 41
+colnames = ['age','a','h','m']
+sim_dfs = []
+A = np.zeros(shape=(num_births,1))
+H = np.linspace(-2, 2, num=num_births)
+M = np.zeros(shape=(num_births,1))
+def update_m(row):
+  if row['m'] == 0:
+    return int(rng.binomial(
+      n=1,
+      p=expit(row['h'] - 3.875),
+      size=1,
+    )[0])
+  return 1
+def sim_cohort_to(max_age):
+  sim_df = pd.DataFrame({
+      'age': [1 for _ in range(num_births)],
+      'h': np.linspace(-2, 2, num=num_births),
+      'm': [0 for _ in range(num_births)],
+    }
+  )
+  for t in range(2, max_age + 1):
+    sim_df['age'] = sim_df['age'] + 1
+    if t >= 18:
+      sim_df['m'] = sim_df.apply(update_m, axis=1)
+  return sim_df
+all_sim_dfs = []
+for cur_max_age in range(1, 71):
+  cur_sim_df = sim_cohort_to(cur_max_age)
+  all_sim_dfs.append(cur_sim_df)
+full_sim_df = pd.concat(all_sim_dfs)
+
+# And plot
+fig, ax = plt.subplots(figsize=(8, 4))
+cbg_palette = ['#c6c6c666'] + cb_palette
+full_sim_df['m_label'] = full_sim_df['m'].apply(lambda x: "Unmarried" if x == 0 else "Married")
+full_sim_df = full_sim_df.rename(columns={'age': 'Age', 'h': 'Happiness'})
+happiness_plot = sns.scatterplot(
+  x='Age', y='Happiness', hue='m_label',
+  data=full_sim_df,
+  palette=cbg_palette[:2],
+  s=24,
+  ax=ax,
+  legend=True,
+);
+# happiness_plot.move_legend("upper center", bbox_to_anchor=(0.5, 1.15), ncol=2);
+sns.move_legend(ax, "upper center", bbox_to_anchor=(0.5, 1.15), ncol=2);
+happiness_plot.legend_.set_title("");
+happiness_plot.axvline(x=17.5, color='black', ls='dashed', lw=1);
+plt.show();
+```
+
+:::
+::: {#collider-text}
+
+<figcaption>
+
+Happiness by Age, 70 birth cohorts of size 41 each (DC minimum marriage age = 18)
+
+</figcaption>
+
+<center>
+
+...What's happening here?<br>
+$\textsf{Happy} \rightarrow {}^{🤔}\textsf{Marriage}^{🤔} \leftarrow \textsf{Age}$
+
+</center>
+
+:::
+::::
+
+# Sensitivity Analysis 3: How Sensitive Are My Results to *Omitted Variable Bias*? {.smaller .title-10 .crunch-title data-stack-name="Omitted Variable Bias"}
+
+## Assessing the Impact of Omitted Vars {.smaller .crunch-title .title-10 .math-90 .crunch-math .crunch-ul}
+
+* Working example: [**PCPSR**](https://www.pcpsr.org/en), People's Company for Public Survey Research (شركة الشعب الأبحاث المسحية)
+* What is **causal impact** of **experiencing violence** on **support for armed struggle?**
+* Researcher A models this scenario as:
+
+$$
+\textsf{ArmedStruggle}_i = \alpha^\text{res} + \tau^\text{res} \textsf{DirectHarm}_i + \hat{\beta}_\text{c}^\text{res}\textsf{RefugeeCamp}_i + \textsf{Muhaf}_i \hat{\boldsymbol \beta}_\text{m}^\text{res} + \hat{\varepsilon}^\text{res}
+$$
+
+* Researcher B instead prefers:
+
+$$
+\textsf{ArmedStruggle}_i = \alpha + \tau \textsf{DirectHarm}_i + \hat{\beta}_\text{c}\textsf{RefugeeCamp}_i + \textsf{Muhaf}_i \hat{\boldsymbol \beta}_{\text{m}} + \boxed{\hat{\gamma}\textsf{PFLP}_i} + \hat{\varepsilon}^{\text{full}}
+$$
+
+> Our earlier estimate $\tau_{\text{res}}$ would differ from our target quantity $\tau$: but **how badly?**
+> 
+> How strong would the confounder(s) have to be to change the estimates in such a way **to affect the main conclusions** of a study?
+
+## The Classical OVB Equation {.smaller .crunch-title .title-12 .crunch-ul .crunch-math .footnotes-0 .math-90 .inline-90}
+
+* Remember that $T$ is our **treatment** variable! ($\mathbf{X}$ = covariates, $Y$ = outcome)
+* In a perfect world, we would estimate $Y = \hat{\tau}T + \mathbf{X} \hat{\beta} + \hat{\gamma}Z+ \varepsilon_{\text{full}}$
+* But, $Z$ is **unobserved** $\leadsto$ **"restricted"** model $Y = \hat{\tau}_{\text{res}}T + \mathbf{X} \hat{\beta}_{\text{res}} + \varepsilon_{\text{res}}$
+* What is the "gap" between $\hat{\tau}$ and $\hat{\tau}^{\text{res}}$? $\text{OVB} = \hat{\tau}_{\text{res}} - \hat{\tau}$
+
+:::: {.columns}
+::: {.column width="40%"}
+
+$$
+\begin{align*}
+\hat{\tau}_{\text{res}} &= \frac{
+  \text{Cov}[T^{\top \mathbf{X}}, Y^{\top \mathbf{X}}]
+}{
+  \text{Var}[T^{\top \mathbf{X}}]
+} \\
+&= \frac{
+  \text{Cov}[T^{\top \mathbf{X}}, \hat{\tau}T^{\top \mathbf{X}} + \hat{\gamma}Z^{\top \mathbf{X}}]
+}{
+  \text{Var}[T^{\top \mathbf{X}}]
+} \\
+&= \hat{\tau} + \hat{\gamma}\frac{
+  \text{Cov}[T^{\top \mathbf{X}}, Z^{\top \mathbf{X}}]
+}{
+  \text{Var}[T^{\top \mathbf{X}}]
+} \\
+&= \hat{\tau} + \hat{\gamma}\hat{\delta} \\
+\implies \text{OVB} &= \hat{\tau}_{\text{res}} - \hat{\tau} = \overbrace{
+  \boxed{\hat{\gamma} \times \hat{\delta}}
+}^{\mathclap{\text{Impact} \, \times \, \text{Imbalance}}}
+\end{align*}
+$$
+
+:::
+::: {.column width="60%"}
+
+![](images/sensitivity.svg){fig-align="center" width="360"}
+
+:::
+::::
+
+::: {.aside}
+
+The ability to produce **orthogonalized** ($\top \mathbf{X}$) versions of vars in the model utilizes the [Frisch-Waugh-Lovell Theorem](https://en.wikipedia.org/wiki/Frisch%E2%80%93Waugh%E2%80%93Lovell_theorem)
+
+:::
+
+## More Generally
+
+* What if we don't have a **specific** omitted variable in mind? We just want to know the expected impact **if** there were omitted vars... Enter "Partial $R^2$"
+
+:::: {.columns}
+::: {.column width="50%"}
+
+![](images/r2.svg){fig-align="center"}
+
+:::
+::: {.column width="50%"}
+
+![](images/r2_extreme.svg){fig-align="center"}
+
+:::
+::::
+
+## References
+
+::: {#refs}
+:::

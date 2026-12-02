@@ -1,0 +1,8 @@
+
+
+
+::: {.callout-note title="Changelog"}
+
+* *[Sunday, July 12, 11pm]* Updated examples box for each option to reflect that **HW3A** and **HW3B** will walk you through examples of these two approaches, respectively.
+
+:::

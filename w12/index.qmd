@@ -1,0 +1,108 @@
+---
+title: "Week 12: Bayesian Decision Theory"
+subtitle: "*DSAN 5650: Causal Inference for Computational Social Science*<br><span class='subsubtitle'>Summer 2026, Georgetown University</span>"
+author: "Jeff Jacobs"
+institute: "[`jj1088@georgetown.edu`](mailto:jj1088@georgetown.edu)"
+bibliography: "../_DSAN5650.bib"
+date: 2026-08-05
+date-format: full
+lecnum: 12
+categories:
+  - "Class Sessions"
+tbl-cap-location: bottom
+crossref:
+  fig-title: "Fig"
+  title-delim: ". "
+format:
+  revealjs:
+    df-print: kable
+    footer: "DSAN 5650 Week 12: {{< var w12.footer >}}"
+    output-file: "slides.html"
+    html-math-method: mathjax
+    scrollable: true
+    link-external-icon: true
+    link-external-newwindow: true
+    echo: true
+    code-fold: true
+    theme:
+      - default
+      - "../dsan-globals/jjquarto.scss"
+      - "../dsan-globals/jjquarto-light.scss"
+    include-in-header:
+      text: "<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css'><link rel='stylesheet' type='text/css' href='https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css'>"
+    slide-number: true
+    simplemenu:
+      flat: true
+      barhtml:
+        header: "<div class='menubar'><span style='position: absolute; left: 8; padding-left: 8px;'><a href='./index.html'>&larr; Return to Notes</a></span><ul class='menu'></ul></div>"
+      scale: 0.5
+    revealjs-plugins:
+      - simplemenu
+  html:
+    df-print: kable
+    output-file: "index.html"
+    html-math-method: mathjax
+    link-external-icon: true
+    link-external-newwindow: true
+    echo: true
+    code-fold: true
+    include-in-header:
+      text: "<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css'><link rel='stylesheet' type='text/css' href='https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css'>"
+---
+
+::: {.content-visible unless-format="revealjs"}
+
+<center>
+<a class="h2" href="./slides.html" target="_blank">Open slides in new window &rarr;</a>
+</center>
+
+:::
+
+## Schedule {.smaller .crunch-title .crunch-callout .code-90 data-name="Schedule"}
+
+Today's Planned Schedule:
+
+| | Start | End | Topic |
+|:- |:- |:- |:- |
+| **Lecture** | 6:30pm | 7:00pm | [Why Should We Use Bayes' Rule? &rarr;](#why-should-we-use-bayes-rule) |
+| | 6:45pm | 7:10pm | [Why Should We Think *Causally* About Decisions? &rarr;](#does-aging-cause-sadness)
+| | 7:10pm | 8:00pm | [Heterogeneous Treatment Effects &rarr;](#heterogeneous-treatment-effects) |
+| **Break!** | 8:00pm | 8:10pm | |
+| | 8:10pm | 9:00pm | [Causal Forests &rarr;](#causal-forests) |
+
+: {tbl-colwidths="[12,12,12,64]"}
+
+{{< include ../dsan-globals/_globals-tex.qmd >}}
+
+## Why Should We Use Bayes' Rule At All? {.smaller data-name="Dutch Books"}
+
+Assume Big Dave has the following beliefs about the likelihood of events $P$ and $Q$:
+
+| $p$ | $q$ | $\Pr(P = p, Q = q)$ |
+|:-:|:-:|:-:|
+| 0 | 0 | 1/4 |
+| 0 | 1 | 1/4 |
+| 1 | 0 | 1/4 |
+| 1 | 1 | 1/4 |
+
+But decides **not** to use Bayes' Rule to update after learning $Q = 1$: he just decides... he likes 0.6, so $\Pr(P = p \mid Q = 1) = 0.6$...
+
+## The Dutch Ticket
+
+<div style='border: 2px solid black;'>
+
+* If Q is true, this ticket entitles the bearer to $1 if P is true and nothing otherwise.
+* If Q is false, this ticket may be returned to the seller for a full refund of its purchase price.
+
+</div>
+
+## Why Should We Focus On *Causality* When Making Our Decisions? {data-name="Causal Decision Theory"}
+
+* **Savage's Rule**
+* $\leadsto$ **Jeffrey's Rule** (no relation)
+* $\leadsto$ **Causal Decision Theory!**
+
+## References
+
+::: {#refs}
+:::

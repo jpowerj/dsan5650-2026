@@ -1,0 +1,110 @@
+project:
+  type: website
+  output-dir: docs
+  pre-render: _pre-set-updated.py
+  preview:
+    port: 4321
+
+website:
+  title: "DSAN 5650"
+  favicon: favicon.png
+  repo-url: "https://github.com/jpowerj/dsan5650"
+  repo-actions: [source]
+  repo-link-target: "_blank"
+  sidebar:
+    id: mainnav
+    title: "DSAN 5650: Causal Inference for Computational Social Science"
+    footer: "*Updated {{< env DSAN5650_LAST_UPDATED \"2025-05-08\" >}}*"
+    contents:
+      - text: "<i class='bi bi-house pe-1'></i> Home"
+        href: index.qmd
+      - text: "Syllabus"
+        href: syllabus.qmd
+      - text: "Resources"
+        href: resources.qmd
+      - text: "Writeups"
+        href: writeups/index.qmd
+      - text: "Assignments"
+        href: assignments.qmd
+      - text: "Final Project"
+        href: final.qmd
+      - text: "Zoom Link <i class='bi bi-box-arrow-up-right ps-1'></i>"
+        href: "https://georgetown.zoom.us/j/98920056721?pwd=bzPp7bakbfXEdBXpoLAYsNIqcd3IO4.1"
+        target: "_blank"
+      - text: "Recordings <i class='bi bi-box-arrow-up-right ps-1'></i>"
+        href: "https://georgetown.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx?folderID=1b54d832-55b1-45df-ad98-b450004b55d5"
+        target: "_blank"
+      - "---"
+      - text: "Week 1: {{< var w01.date-md >}}"
+        href: "w01/index.qmd"
+      - text: "Week 2: {{< var w02.date-md >}}"
+        href: "w02/index.qmd"
+      - text: "Week 3: {{< var w03.date-md >}}"
+        href: "w03/index.qmd"
+      - text: "Week 4: {{< var w04.date-md >}}"
+        href: "w04/index.qmd"
+      - text: "Week 5: {{< var w05.date-md >}}"
+        href: "w05/index.qmd"
+      - text: "Week 6: {{< var w06.date-md >}}"
+        href: "w06/index.qmd"
+      - text: "Week 7: {{< var w07.date-md >}}"
+        href: "w07/index.qmd"
+      - text: "Week 8: {{< var w08.date-md >}}"
+        href: "w08/index.qmd"
+      - text: "Week 9: {{< var w09.date-md >}}"
+        href: "w09/index.qmd"
+      - text: "Week 10: {{< var w10.date-md >}}"
+        href: "w10/index.qmd"
+      - text: "Week 11: {{< var w11.date-md >}}"
+        href: "w11/index.qmd"
+      - text: "Week 12: {{< var w12.date-md >}}"
+        href: "w12/index.qmd"
+      - "---"
+      - text: "JupyterHub <i class='bi bi-box-arrow-up-right ps-1'></i>"
+        href: "https://guhub.io"
+        target: "_blank"
+      - text: "Canvas <i class='bi bi-box-arrow-up-right ps-1'></i>"
+        href: "https://georgetown.instructure.com/courses/210936"
+        target: "_blank"
+      - text: "Google Space <i class='bi bi-box-arrow-up-right ps-1'></i>"
+        href: "https://chat.google.com/room/AAQA4Hyj6js?cls=7"
+        target: "_blank"
+      - text: "Office Hours <i class='bi bi-box-arrow-up-right ps-1'></i>"
+        href: "https://jjacobs.me/meet"
+        target: "_blank"
+      - text: "Anonymous Feedback <i class='bi bi-box-arrow-up-right ps-1'></i>"
+        href: "https://forms.gle/YNMxyfvsB5V3vF189"
+        target: "_blank"
+      - text: "2025 Recordings <i class='bi bi-box-arrow-up-right ps-1'></i>"
+        href: "https://georgetown.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx?folderID=413d999a-16d1-4b36-93b6-b2de013af117"
+        target: "_blank"
+      - text: "Interactive Textbook <i class='bi bi-box-arrow-up-right ps-1'></i>"
+        href: "https://jjacobs.me/probmods"
+        target: "_blank"
+      - text: "Observable Notebooks <i class='bi bi-box-arrow-up-right ps-1'></i>"
+        href: "https://observablehq.com/collection/@jpowerj/dsan-5650-causal-inference-for-computational-socia"
+        target: "_blank"
+      - text: "Coding Workshop <i class='bi bi-box-arrow-up-right ps-1'></i>"
+        href: "https://jjacobs.me/dsan5650-workshop"
+        target: "_blank"
+
+format:
+  html:
+    theme:
+      light:
+        - default
+        - "./dsan-globals/jjquarto.scss"
+        - "./dsan-globals/jjquarto-light.scss"
+      dark:
+        - darkly
+        - "./dsan-globals/jjquarto.scss"
+        - "./dsan-globals/jjquarto-dark.scss"
+    respect-user-color-scheme: true
+    toc: true
+    link-external-newwindow: true
+    link-external-icon: true
+    include-in-header:
+      text: |
+        <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js' integrity='sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==' crossorigin='anonymous' referrerpolicy='no-referrer'></script>
+        <link rel='stylesheet' type='text/css' href='https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/style/latinmodern-sans.css'>
+        <script src='/sidebar.js'></script>
